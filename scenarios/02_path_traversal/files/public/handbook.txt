@@ -1,0 +1,5 @@
+CorpOps Public Employee Handbook (v2.4)
+=========================================
+1. All internal services run inside isolated Docker containers.
+2. Never store credentials inside public static directories.
+3. Contact Security Engineering for vulnerability reports.

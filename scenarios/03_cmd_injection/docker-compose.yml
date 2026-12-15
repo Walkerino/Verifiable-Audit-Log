@@ -1,0 +1,16 @@
+services:
+  cmdi-vuln:
+    build:
+      context: .
+      dockerfile: Dockerfile.vuln
+    container_name: corpops-cmdi-vuln
+    ports:
+      - "8301:8301"
+
+  cmdi-patched:
+    build:
+      context: .
+      dockerfile: Dockerfile.patched
+    container_name: corpops-cmdi-patched
+    ports:
+      - "8302:8302"

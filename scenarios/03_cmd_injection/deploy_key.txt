@@ -1,0 +1,4 @@
+-----BEGIN CORPOPS INTERNAL DEPLOY TOKEN-----
+CORPOPS_DEPLOY_SECRET=deploy_ed25519_demo_secret_token_2026_do_not_expose
+TARGET_ENV=production-eu-central
+-----END CORPOPS INTERNAL DEPLOY TOKEN-----

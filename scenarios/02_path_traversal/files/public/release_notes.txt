@@ -1,0 +1,3 @@
+CorpOps Release Notes — Q4 2026
+- Added Document Gateway service behind Nginx reverse proxy.
+- Migrated public assets to /srv/corpops/public/.

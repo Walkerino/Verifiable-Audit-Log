@@ -1,0 +1,13 @@
+FROM python:3.12-slim
+
+RUN useradd --create-home --shell /usr/sbin/nologin appuser
+WORKDIR /app
+COPY common.py app_patched.py ./
+COPY deploy_key.txt /app/secrets/deploy_key.txt
+RUN chmod 600 /app/secrets/deploy_key.txt && chown root:root /app/secrets/deploy_key.txt
+
+USER appuser
+ENV PORT=8302
+EXPOSE 8302
+
+CMD ["python3", "app_patched.py"]

@@ -1,0 +1,32 @@
+services:
+  traversal-backend-vuln:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend-vuln
+    container_name: corpops-traversal-backend-vuln
+
+  traversal-vuln:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx-vuln
+    container_name: corpops-traversal-nginx-vuln
+    depends_on:
+      - traversal-backend-vuln
+    ports:
+      - "8201:80"
+
+  traversal-backend-patched:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend-patched
+    container_name: corpops-traversal-backend-patched
+
+  traversal-patched:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx-patched
+    container_name: corpops-traversal-nginx-patched
+    depends_on:
+      - traversal-backend-patched
+    ports:
+      - "8202:80"

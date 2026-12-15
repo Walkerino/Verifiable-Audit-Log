@@ -1,0 +1,7 @@
+FROM nginx:alpine
+
+# Only mount/copy public assets to the Nginx web root; secrets are NOT even placed under /srv/corpops
+COPY files/public /srv/corpops/public
+COPY nginx_patched.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80

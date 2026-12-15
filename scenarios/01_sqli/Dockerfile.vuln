@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY common.py app_vuln.py ./
+
+ENV PORT=8101
+EXPOSE 8101
+
+CMD ["python3", "app_vuln.py"]

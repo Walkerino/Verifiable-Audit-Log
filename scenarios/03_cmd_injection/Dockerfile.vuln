@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY common.py app_vuln.py ./
+COPY deploy_key.txt /app/secrets/deploy_key.txt
+
+ENV PORT=8301
+EXPOSE 8301
+
+CMD ["python3", "app_vuln.py"]
